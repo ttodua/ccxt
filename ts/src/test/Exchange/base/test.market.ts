@@ -136,7 +136,7 @@ function testMarket (exchange: Exchange, skippedProperties: object, method: stri
     testSharedMethods.assertInArray (exchange, skippedProperties, method, market, 'subType', validSubTypes);
 
     // check if 'type' is consistent
-    const checkedTypes = [ 'spot', 'swap', 'future', 'option' ];
+    const checkedTypes = [ 'spot', 'swap', 'cfd', 'future', 'option' ];
     for (let i = 0; i < checkedTypes.length; i++) {
         const type = checkedTypes[i];
         if ((market as Dict)[type] === true) {
