@@ -9914,7 +9914,7 @@ export const MARKET_ROW_STRING_KEYS = [ 'symbol', 'id', 'base', 'quote', 'baseId
 // `market['swap']` — the BOOL keys of a market row: every market-row writer stores a boolean
 // or nothing at these keys, so `(bool?)` (BaseMethods#safeBool*'s shape) names the box.
 export const MARKET_ROW_BOOL_KEYS = [ 'spot', 'swap', 'contract', 'future', 'option', 'linear',
-    'inverse', 'index', 'stock' ];
+    'inverse', 'index', 'stock', 'tokenized' ];
 
 // `market['precision']` — the DICT keys: every market-row writer is an object literal or a
 // dict-typed identifier, boxed as Dictionary<string, object>, so the IDictionary cast is exact.

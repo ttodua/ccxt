@@ -1099,19 +1099,20 @@ Each network is an associative array (aka dictionary) with the following keys:
     'baseId':  'btc',         // any string, exchange-specific base currency id
     'quoteId': 'usd',         // any string, exchange-specific quote currency id
     'active':   true,         // boolean, market status
-    'type':    'spot',        // spot for spot, future for expiry futures, swap for perpetual swaps, 'option' for options
-    'spot':     true,         // whether the market is a spot market
-    'margin':   true,         // whether the market is a margin market
-    'future':   false,        // whether the market is a expiring future
-    'swap':     false,        // whether the market is a perpetual swap
-    'option':   false,        // whether the market is an option contract
-    'stock':    false,        // whether the market is for a stock
-    'contract': false,        // whether the market is a future, a perpetual swap, or an option
+    'type':    'spot',        // spot, future (for expiry futures), swap (for perpetual swaps), 'option' (for options), cfd 
+    'spot':     true,         // whether the market type is a spot market
+    'margin':   true,         // whether the market type is a margin market
+    'future':   false,        // whether the market type is a expiring future
+    'swap':     false,        // whether the market type is a perpetual swap
+    'option':   false,        // whether the market type is an option contract
+    'contract': false,        // whether the market type is a kind of contracts-based markets (non-spot)
+    'linear':   true,         // the contract is a linear contract (settled in quote currency)
+    'inverse':  false,        // the contract is an inverse contract (settled in base currency)
+    'product':  'crypto',     // crypto, forex, stock, etf, bond, commodity,
+    'tokenized': false,       // if it's a tokenized stock/cfd/etc
     'settle':   'USDT',       // the unified currency code that the contract will settle in, only set if `contract` is true
     'settleId': 'usdt',       // the currencyId of that the contract will settle in, only set if `contract` is true
     'contractSize': 1,        // the size of one contract, only used if `contract` is true
-    'linear':   true,         // the contract is a linear contract (settled in quote currency)
-    'inverse':  false,        // the contract is an inverse contract (settled in base currency)
     'expiry':  1641370465121, // the unix expiry timestamp in milliseconds, undefined for everything except market['type'] `future`
     'expiryDatetime': '2022-03-26T00:00:00.000Z', // The datetime contract will in iso8601 format
     'strike': 4000,           // price at which a put or call option can be exercised

@@ -70,6 +70,7 @@ pub struct Market {
     pub sub_type: Option<String>,
     pub index:    Option<bool>,
     pub stock:    Option<bool>,
+    pub tokenized: Option<bool>,
     pub prediction: Option<bool>,
     pub quanto:   Option<bool>,
     pub contract_size: Option<f64>,
@@ -113,6 +114,7 @@ impl Market {
         m.sub_type = safe_string(&v, "subType", None);
         m.index   = safe_bool(&v, "index", None);
         m.stock   = safe_bool(&v, "stock", None);
+        m.tokenized = safe_bool(&v, "tokenized", None);
         m.prediction = safe_bool(&v, "prediction", None);
         m.quanto  = safe_bool(&v, "quanto", None);
         m.contract_size = safe_number(&v, "contractSize", None);

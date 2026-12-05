@@ -262,6 +262,7 @@ public struct Market
 
     public bool? index;
     public bool? stock;
+    public bool? tokenized;
     public string? baseName;
     public string? id2;
     public string? product;
@@ -311,6 +312,7 @@ public struct Market
         marginModes = market.ContainsKey("marginModes") ? new MarketMarginModes(market["marginModes"]) : null;
         index = market.ContainsKey("index") && market["index"] != null ? (bool)market["index"] : null;
         stock = market.ContainsKey("stock") && market["stock"] != null ? (bool)market["stock"] : null;
+        tokenized = market.ContainsKey("tokenized") && market["tokenized"] != null ? (bool)market["tokenized"] : null;
         baseName = Exchange.SafeString(market, "baseName");
         id2 = Exchange.SafeString(market, "id2");
         product = Exchange.SafeString(market, "product");
@@ -1995,6 +1997,7 @@ public struct MarketInterface
     public string? subType;
     public bool? index;
     public bool? stock;
+    public bool? tokenized;
     public bool? prediction;
     public bool? percentage;
     public bool? tierBased;
@@ -2051,6 +2054,7 @@ public struct MarketInterface
         subType = Exchange.SafeString(market, "subType");
         index = Exchange.SafeValue(market, "index") != null ? (bool)Exchange.SafeValue(market, "index") : null;
         stock = Exchange.SafeValue(market, "stock") != null ? (bool)Exchange.SafeValue(market, "stock") : null;
+        tokenized = Exchange.SafeValue(market, "tokenized") != null ? (bool)Exchange.SafeValue(market, "tokenized") : null;
         prediction = Exchange.SafeValue(market, "prediction") != null ? (bool)Exchange.SafeValue(market, "prediction") : null;
         percentage = Exchange.SafeValue(market, "percentage") != null ? (bool)Exchange.SafeValue(market, "percentage") : null;
         tierBased = Exchange.SafeValue(market, "tierBased") != null ? (bool)Exchange.SafeValue(market, "tierBased") : null;

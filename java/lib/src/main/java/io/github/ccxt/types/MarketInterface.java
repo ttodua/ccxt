@@ -27,6 +27,7 @@ public final class MarketInterface extends TypedMap {
     public boolean option;
     public Boolean index;
     public Boolean stock;
+    public Boolean tokenized;
     public Boolean prediction;
     public boolean contract;
     public String settle;
@@ -85,6 +86,7 @@ public final class MarketInterface extends TypedMap {
         this.option = Boolean.TRUE.equals(TypeHelper.safeBool(data, "option"));
         this.index = TypeHelper.safeBool(data, "index");
         this.stock = TypeHelper.safeBool(data, "stock");
+        this.tokenized = TypeHelper.safeBool(data, "tokenized");
         this.prediction = TypeHelper.safeBool(data, "prediction");
         this.contract = Boolean.TRUE.equals(TypeHelper.safeBool(data, "contract"));
         this.settle = TypeHelper.safeString(data, "settle");

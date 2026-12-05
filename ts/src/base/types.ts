@@ -121,6 +121,7 @@ export interface MarketInterface {
     option: boolean;
     index?: Bool;
     stock?: Bool;
+    tokenized?: Bool;
     prediction?: Bool;
     contract: boolean;
     settle: Str;

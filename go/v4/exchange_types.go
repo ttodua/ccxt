@@ -234,6 +234,7 @@ type MarketInterface struct {
 	Option          bool
 	Index           *bool
 	Stock           *bool
+	Tokenized       *bool
 	Contract        bool
 	Settle          *string
 	SettleId        *string
@@ -319,6 +320,7 @@ func NewMarketInterface(data any) MarketInterface {
 		Option:          derefScalar(m["option"]) == true,
 		Index:           SafeBoolTyped(m, "index"),
 		Stock:           SafeBoolTyped(m, "stock"),
+		Tokenized:       SafeBoolTyped(m, "tokenized"),
 		Contract:        derefScalar(m["contract"]) == true,
 		Settle:          SafeStringTyped(m, "settle"),
 		SettleId:        SafeStringTyped(m, "settleId"),
