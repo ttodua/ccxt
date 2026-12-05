@@ -1167,7 +1167,7 @@ Each market is an associative array (aka dictionary) with the following keys:
 
 ### Bitget Stock Market Routing
 
-Bitget classifies instruments with `symbolType: 'stock'` as `stock: true`, including instruments with `isReality: 'no'`. For older instrument responses without `symbolType`, `isReality: 'yes'` is used as a fallback. An explicit `symbolType: 'crypto'` is not classified as stock. Stock-underlying derivatives retain their swap or future market type and use derivative REST endpoints, not Reality spot endpoints.
+Bitget classifies instruments with `symbolType: 'stock'` as `product: 'stock`, including instruments with `isReality: 'no'`. For older instrument responses without `symbolType`, `isReality: 'yes'` is used as a fallback. An explicit `symbolType: 'crypto'` is not classified as stock. Stock-underlying derivatives retain their swap or future market type and use derivative REST endpoints, not Reality spot endpoints.
 
 Default market discovery cross-references classic spot symbols against public UTA spot instruments to populate `stock`, preserving classic market information, precision and limits. Loading with `uta: true` is not required to identify stock spot symbols.
 

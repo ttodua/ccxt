@@ -2311,7 +2311,10 @@ export default class bitget extends Exchange {
                     // only the stock flag is needed, read it directly instead of re-parsing the whole instrument
                     const assetType = this.safeStringLower (instrument, 'symbolType');
                     const isReality = (this.safeStringLower (instrument, 'isReality') === 'yes');
-                    parsedMarket['stock'] = (assetType === 'stock') || ((assetType === undefined) && isReality);
+                    const isStock = (assetType === 'stock') || ((assetType === undefined) && isReality);
+                    // @ts-expect-error kept for backward-compatibility
+                    parsedMarket['stock'] = isStock;
+                    parsedMarket['product'] = isStock ? 'stock' : undefined;
                 }
             }
             result.push (parsedMarket);
