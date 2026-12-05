@@ -1099,7 +1099,7 @@ Each network is an associative array (aka dictionary) with the following keys:
     'baseId':  'btc',         // any string, exchange-specific base currency id
     'quoteId': 'usd',         // any string, exchange-specific quote currency id
     'active':   true,         // boolean, market status
-    'type':    'spot',        // spot, future (for expiry futures), swap (for perpetual swaps), 'option' (for options), cfd 
+    'type':    'spot',        // 'spot', 'future' (expiry futures), 'swap' (perpetual swaps), 'option' (traditional options), 'cfd'
     'spot':     true,         // whether the market type is a spot market
     'margin':   true,         // whether the market type is a margin market
     'future':   false,        // whether the market type is a expiring future
@@ -1108,8 +1108,8 @@ Each network is an associative array (aka dictionary) with the following keys:
     'contract': false,        // whether the market type is a kind of contracts-based markets (non-spot)
     'linear':   true,         // the contract is a linear contract (settled in quote currency)
     'inverse':  false,        // the contract is an inverse contract (settled in base currency)
-    'product':  'crypto',     // crypto, forex, stock, etf, bond, commodity,
-    'tokenized': false,       // if it's a tokenized stock/cfd/etc
+    'product':  'crypto',     // asset class of the underlying: crypto, forex, stock, etf, bond, commodity
+    'tokenized': false,       // whether the market is a tokenized representation of an asset (e.g. tokenized stock, tokenized forex...)
     'settle':   'USDT',       // the unified currency code that the contract will settle in, only set if `contract` is true
     'settleId': 'usdt',       // the currencyId of that the contract will settle in, only set if `contract` is true
     'contractSize': 1,        // the size of one contract, only used if `contract` is true
