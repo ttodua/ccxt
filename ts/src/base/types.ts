@@ -13,7 +13,7 @@ export type IndexType = number | string;
 export type NullableIndexType = IndexType | undefined;
 export type OrderSide = 'buy' | 'sell' | string;
 export type OrderType = 'limit' | 'market' | string;
-export type MarketType = 'spot' | 'margin' | 'swap' | 'future' | 'option' | 'delivery' | 'index' | 'prediction';
+export type MarketType = 'spot' | 'margin' | 'swap' | 'future' | 'option' | 'delivery' | 'index' | 'prediction' | 'cfd';
 export type SubType = 'linear' | 'inverse' | undefined;
 export type DefaultType = 'spot' | 'margin' | 'option' | 'swap' | 'future';
 export type DefaultSubType = 'linear' | 'inverse';
@@ -151,7 +151,7 @@ export interface MarketInterface {
     created: Int;
     baseName?: Str;               // venue coin name used on the wire (dydx, hyperliquid)
     id2?: Str;                    // venue alternate market id (apex)
-    product?: Str;                // asset class of the underlying: crypto, forex, stock, etf, bond, commodity
+    product?: Str;                // asset class of the underlying: crypto, forex, stock, etf, bond, commodity, fiat
     instIdCode?: Int;             // venue numeric instrument code (okx)
     tiers?: Dict;                 // fee tiers (weex)
     info: any;

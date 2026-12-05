@@ -1108,7 +1108,7 @@ Each network is an associative array (aka dictionary) with the following keys:
     'contract': false,        // whether the market type is a kind of contracts-based markets (non-spot)
     'linear':   true,         // the contract is a linear contract (settled in quote currency)
     'inverse':  false,        // the contract is an inverse contract (settled in base currency)
-    'product':  'crypto',     // asset class of the underlying: crypto, forex, stock, etf, bond, commodity
+    'product':  'crypto',     // asset class of the underlying: crypto, forex, stock, etf, bond, commodity, fiat
     'tokenized': false,       // whether the market is a tokenized representation of an asset (e.g. tokenized stock, tokenized forex...)
     'settle':   'USDT',       // the unified currency code that the contract will settle in, only set if `contract` is true
     'settleId': 'usdt',       // the currencyId of that the contract will settle in, only set if `contract` is true
