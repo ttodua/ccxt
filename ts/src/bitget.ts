@@ -2312,7 +2312,6 @@ export default class bitget extends Exchange {
                     const assetType = this.safeStringLower (instrument, 'symbolType');
                     const isReality = (this.safeStringLower (instrument, 'isReality') === 'yes');
                     const isStock = (assetType === 'stock') || ((assetType === undefined) && isReality);
-                    // @ts-expect-error kept for backward-compatibility
                     parsedMarket['stock'] = isStock;
                     parsedMarket['product'] = isStock ? 'stock' : undefined;
                 }

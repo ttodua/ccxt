@@ -104,6 +104,7 @@ impl Market {
         m.spot    = safe_bool(&v, "spot",   Some(false)).unwrap_or(false);
         m.margin  = safe_bool(&v, "margin", None);
         m.swap    = safe_bool(&v, "swap",   Some(false)).unwrap_or(false);
+        m.cfd     = safe_bool(&v, "cfd", None);
         m.future  = safe_bool(&v, "future", Some(false)).unwrap_or(false);
         m.option  = safe_bool(&v, "option", Some(false)).unwrap_or(false);
         m.contract = safe_bool(&v, "contract", Some(false)).unwrap_or(false);
