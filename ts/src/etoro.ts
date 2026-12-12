@@ -274,7 +274,7 @@ export default class etoro extends Exchange {
                     'delay': 500,
                 },
                 'createOrder': {
-                    'leverage': 5,
+                    'leverage': 1, // setting other number will need `stopLossRate` param too
                 },
             },
             'features': {
