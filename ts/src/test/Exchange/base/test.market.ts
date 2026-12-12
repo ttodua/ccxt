@@ -70,6 +70,10 @@ function testMarket (exchange: Exchange, skippedProperties: object, method: stri
     if ('cfd' in market) {
         format['cfd'] = false; // whether the market is CFD or not
     }
+    // temporary: only test CFD markets where that prop exists (todo: add in type later)
+    if ('product' in market) {
+        format['product'] = ''; // the product type of the market
+    }
     // define locals
     const spot = market['spot'];
     const contract = market['contract'];
