@@ -66,13 +66,17 @@ function testMarket (exchange: Exchange, skippedProperties: object, method: stri
     if ('quanto' in market) {
         format['quanto'] = false; // whether the market is QUANTO or not
     }
+    // temporary: only test CFD markets where that prop exists (todo: add in type later)
+    if ('cfd' in market) {
+        format['cfd'] = false; // whether the market is CFD or not
+    }
     // define locals
     const spot = market['spot'];
     const contract = market['contract'];
     const swap = market['swap'];
     const future = market['future'];
     const option = market['option'];
-    const cfd = exchange.safeBool (market, 'cfd'); // todo mandatory
+    const cfd = exchange.safeBool (market, 'cfd'); // todo: mandatory
     const isCfd = (cfd !== undefined) && cfd;
     const index = exchange.safeBool (market, 'index'); // todo: unify
     const isIndex = (index !== undefined) && index;
