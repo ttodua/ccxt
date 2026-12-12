@@ -196,6 +196,15 @@ export default class etoro extends Exchange {
                     'maxPagesForSearch': 10,
                     'futuresIgnoredInstrumentIds': [ 998, 999 ], // CME futures contains some placeholder (non-real) instruments that needs to be skipped
                     'spotInstrumentTypes': [ 5, 6, 10 ], // instrument type ids that are also tradeable without leverage (settlementType real)
+                    // the unified asset class (market product) of each instrument type id
+                    'products': {
+                        '1': 'forex',
+                        '2': 'commodity',
+                        '4': 'other', // indices
+                        '5': 'stock',
+                        '6': 'etf',
+                        '10': 'crypto',
+                    },
                     // the default quote currency of each eToro exchange id, refined with the conversion rate in fetchMarkets
                     'exchangeCurrencies': {
                         '1': 'USD',
@@ -514,7 +523,7 @@ export default class etoro extends Exchange {
             if (this.inArray (typeId, spotTypes)) {
                 result.push (this.parseEtoroMarket (extended, quoteAndBase, 'spot'));
             }
-            result.push (this.parseEtoroMarket (extended, quoteAndBase, 'swap'));
+            result.push (this.parseEtoroMarket (extended, quoteAndBase, 'cfd'));
         }
         return result;
     }
@@ -756,6 +765,9 @@ export default class etoro extends Exchange {
         const base = this.safeEtoroCurrencyCode (baseAndQuote[0]);
         const quote = this.safeEtoroCurrencyCode (baseAndQuote[1]);
         const isSpot = (marketType === 'spot');
+        const isCfd = !isSpot; // the leveraged (non-real) instruments are undated cash-settled cfds
+        const products = this.safeDict (fetchMarketOptions, 'products', {});
+        const product = this.safeString (products, typeId);
         let symbol = base + '/' + quote;
         let settle: Str = undefined;
         if (!isSpot) {
@@ -783,9 +795,11 @@ export default class etoro extends Exchange {
             'type': marketType,
             'spot': isSpot,
             'margin': false,
-            'swap': !isSpot,
+            'swap': false,
             'future': false,
             'option': false,
+            'cfd': isCfd,
+            'product': product,
             'active': active,
             'contract': !isSpot,
             'linear': (isSpot) ? undefined : true,
@@ -912,6 +926,7 @@ export default class etoro extends Exchange {
         }
         const pricePrecisions = this.safeDict (fetchMarketOptions, 'pricePrecision', {});
         const amountPrecisions = this.safeDict (fetchMarketOptions, 'amountPrecision', {});
+        const products = this.safeDict (fetchMarketOptions, 'products', {});
         return this.safeMarketStructure ({
             'id': id,
             'symbol': symbol,
@@ -927,6 +942,8 @@ export default class etoro extends Exchange {
             'swap': false,
             'future': true,
             'option': false,
+            'cfd': false,
+            'product': this.safeString (products, this.numberToString (typeId)),
             'active': active,
             'contract': true,
             'linear': true,
@@ -1467,7 +1484,7 @@ export default class etoro extends Exchange {
                 return this.safeMarket (undefined, market);
             }
         }
-        let marketType = 'swap';
+        let marketType = 'cfd';
         if (settlementType !== undefined) {
             const lower = settlementType.toLowerCase ();
             if (lower === 'real') {
@@ -1733,7 +1750,7 @@ export default class etoro extends Exchange {
         const leverage = this.safeInteger (params, 'leverage');
         if (leverage !== undefined) {
             request['leverage'] = leverage;
-        } else if (market['swap']) {
+        } else if (market['cfd']) {
             // if user didn't provide explicitly, set the default
             request['leverage'] = this.safeInteger (createOrderOptions, 'leverage');
         }
@@ -2981,3 +2998,4 @@ export default class etoro extends Exchange {
         throw new ExchangeError (feedback);
     }
 }
+
